@@ -23,6 +23,7 @@ export function MachineDashboard() {
   const [selectedMachineId, setSelectedMachineId] = useState<string | null>(initialMachines[0]?.id || null);
   const [selectedParameterId, setSelectedParameterId] = useState<string | null>(null);
   const [isCreatingMachine, setIsCreatingMachine] = useState(false);
+  const [activeTab, setActiveTab] = useState("params");
 
   const filteredMachines = useMemo(() =>
     machines.filter((m) =>
@@ -57,12 +58,14 @@ export function MachineDashboard() {
     setSelectedMachineId(id);
     setSelectedParameterId(null);
     setIsCreatingMachine(false);
+    setActiveTab("params");
   };
   
   const handleAddNewMachine = () => {
     setSelectedMachineId(null);
     setSelectedParameterId(null);
     setIsCreatingMachine(true);
+    setActiveTab("params");
   };
 
   const handleSaveMachine = (machineData: Omit<Machine, "id">, id?: string) => {
@@ -96,6 +99,7 @@ export function MachineDashboard() {
     setParameters(parameters.filter(p => p.id !== id));
     if (selectedParameterId === id) {
         setSelectedParameterId(null);
+        setActiveTab("params");
     }
     toast({ title: "Success", description: "Parameter deleted successfully." });
   }
@@ -110,6 +114,15 @@ export function MachineDashboard() {
     toast({ title: "Success", description: "Test mappings updated successfully." });
   };
   
+  const handleSelectParameter = (id: string | null) => {
+    setSelectedParameterId(id);
+    if (id) {
+      setActiveTab("mapping");
+    } else {
+      setActiveTab("params");
+    }
+  };
+
   return (
     <div className="flex h-screen w-full flex-col bg-background text-foreground">
       <Header />
@@ -145,7 +158,7 @@ export function MachineDashboard() {
                   {selectedMachine && (
                     <Card>
                       <CardContent className="p-0">
-                        <Tabs defaultValue="params" className="w-full">
+                        <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
                           <div className="border-b p-4">
                             <TabsList>
                               <TabsTrigger value="params">Machine Parameters</TabsTrigger>
@@ -158,7 +171,7 @@ export function MachineDashboard() {
                             <MachineParametersTable
                               key={selectedMachineId}
                               parameters={machineParameters}
-                              onSelectParameter={setSelectedParameterId}
+                              onSelectParameter={handleSelectParameter}
                               selectedParameterId={selectedParameterId}
                               onSaveParameter={handleSaveParameter}
                               onDeleteParameter={handleDeleteParameter}

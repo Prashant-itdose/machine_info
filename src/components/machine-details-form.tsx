@@ -74,8 +74,8 @@ export function MachineDetailsForm({
       </CardHeader>
       <CardContent>
         <Form {...form}>
-          <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
-            <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+          <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
+            <div className="grid grid-cols-2 gap-4">
               <FormField
                 control={form.control}
                 name="machineName"
@@ -140,7 +140,7 @@ export function MachineDetailsForm({
                 )}
               />
             </div>
-            <div className="flex justify-end gap-2">
+            <div className="flex justify-end gap-2 pt-2">
               {isCreating && (
                 <Button type="button" variant="outline" onClick={onCancel}>
                   Cancel

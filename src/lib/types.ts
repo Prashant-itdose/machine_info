@@ -14,7 +14,7 @@ export interface MachineParameter {
   suffix: string;
   assayNo: string;
   isOrderable: boolean;
-  multiple: boolean;
+  multiple: number;
   roundUpTo: number;
   isRound: boolean;
 }

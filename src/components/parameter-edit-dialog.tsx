@@ -45,7 +45,7 @@ const formSchema = z.object({
   suffix: z.string().optional().default(''),
   assayNo: z.string().optional().default(''),
   isOrderable: z.boolean().default(false),
-  multiple: z.boolean().default(false),
+  multiple: z.coerce.number().int().min(1).default(1),
   roundUpTo: z.number().min(0).max(4),
   isRound: z.boolean().default(false),
 });
@@ -78,7 +78,7 @@ export function ParameterEditDialog({
             suffix: '',
             assayNo: '',
             isOrderable: false,
-            multiple: false,
+            multiple: 1,
             roundUpTo: 0,
             isRound: false,
         },
@@ -92,7 +92,7 @@ export function ParameterEditDialog({
         suffix: parameter?.suffix || '',
         assayNo: parameter?.assayNo || '',
         isOrderable: parameter?.isOrderable || false,
-        multiple: parameter?.multiple || false,
+        multiple: parameter?.multiple || 1,
         roundUpTo: parameter?.roundUpTo || 0,
         isRound: parameter?.isRound || false,
       });
@@ -212,9 +212,9 @@ export function ParameterEditDialog({
                     </FormItem>
                 )}/>
                  <FormField control={form.control} name="multiple" render={({ field }) => (
-                    <FormItem className="flex flex-row items-center justify-between rounded-lg border p-3 shadow-sm col-span-2 md:col-span-1">
+                     <FormItem className="rounded-lg border p-3 shadow-sm col-span-2 md:col-span-1">
                         <div className="space-y-0.5"><FormLabel>Multiple</FormLabel></div>
-                        <FormControl><Switch checked={field.value} onCheckedChange={field.onChange} /></FormControl>
+                        <FormControl><Input type="number" min="1" {...field} /></FormControl>
                     </FormItem>
                 )}/>
                  <FormField control={form.control} name="isRound" render={({ field }) => (

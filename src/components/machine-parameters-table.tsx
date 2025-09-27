@@ -18,7 +18,7 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import { Badge } from '@/components/ui/badge';
-import { MoreHorizontal, PlusCircle, CheckCircle2, XCircle } from 'lucide-react';
+import { MoreHorizontal, PlusCircle, CheckCircle2, XCircle, ChevronRight, ChevronDown, Map } from 'lucide-react';
 import { ParameterEditDialog } from './parameter-edit-dialog';
 import { cn } from '@/lib/utils';
 import {
@@ -77,6 +77,7 @@ export function MachineParametersTable({
         <Table>
           <TableHeader>
             <TableRow>
+              <TableHead className="w-[50px]"></TableHead>
               <TableHead>Machine Param</TableHead>
               <TableHead>Param Alias</TableHead>
               <TableHead>Orderable</TableHead>
@@ -93,14 +94,17 @@ export function MachineParametersTable({
                   onClick={() => handleRowClick(param.id)}
                   className={cn("cursor-pointer", param.id === selectedParameterId && 'bg-secondary/50')}
                 >
+                  <TableCell className="px-2">
+                    <Button variant="ghost" size="icon" className="h-8 w-8" aria-label="Map Tests">
+                      {selectedParameterId === param.id ? <ChevronDown className="h-5 w-5" /> : <ChevronRight className="h-5 w-5" />}
+                    </Button>
+                  </TableCell>
                   <TableCell className="font-medium">{param.machineParam}</TableCell>
                   <TableCell>{param.paramAlias}</TableCell>
                   <TableCell>
                     {param.isOrderable ? <CheckCircle2 className="h-5 w-5 text-green-500" /> : <XCircle className="h-5 w-5 text-red-500" />}
                   </TableCell>
-                  <TableCell>
-                    {param.multiple ? <CheckCircle2 className="h-5 w-5 text-green-500" /> : <XCircle className="h-5 w-5 text-red-500" />}
-                  </TableCell>
+                  <TableCell>{param.multiple}</TableCell>
                   <TableCell>
                     {param.isRound ? <Badge variant="outline">Yes ({param.roundUpTo})</Badge> : <Badge variant="secondary">No</Badge>}
                   </TableCell>
@@ -114,6 +118,10 @@ export function MachineParametersTable({
                             </Button>
                         </DropdownMenuTrigger>
                         <DropdownMenuContent align="end" onClick={(e) => e.stopPropagation()}>
+                            <DropdownMenuItem onClick={() => onSelectParameter(param.id)}>
+                              <Map className="mr-2 h-4 w-4" />
+                              <span>Map Tests</span>
+                            </DropdownMenuItem>
                             <DropdownMenuItem onClick={() => handleEdit(param)}>Edit</DropdownMenuItem>
                             <AlertDialogTrigger asChild>
                                 <DropdownMenuItem className="text-destructive focus:text-destructive focus:bg-destructive/10">Delete</DropdownMenuItem>
@@ -143,7 +151,7 @@ export function MachineParametersTable({
               ))
             ) : (
               <TableRow>
-                <TableCell colSpan={6} className="h-24 text-center">
+                <TableCell colSpan={7} className="h-24 text-center">
                   No parameters found for this machine.
                 </TableCell>
               </TableRow>
